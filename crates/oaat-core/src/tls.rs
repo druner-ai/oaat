@@ -11,6 +11,13 @@ use rustls::pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer, Serve
 use sha2::{Digest, Sha256};
 
 /// Ensure the ring crypto provider is installed (idempotent).
+///
+/// `ring::default_provider` is deprecated since rustls 0.23.20 ("no support for
+/// post-quantum algorithms") and our Cargo.lock is NOT committed, so the pinned
+/// clippy job (`-D warnings`) breaks whenever cargo resolves a newer rustls.
+/// The deprecation is intentional for us here: migrating to `aws_lc_rs` is a
+/// separate, deliberate change (new C build dep, release-artifact validation).
+#[allow(deprecated)]
 fn ensure_crypto_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
