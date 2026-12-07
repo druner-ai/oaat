@@ -110,6 +110,7 @@ impl rustls::client::danger::ServerCertVerifier for TofuVerifier {
         Ok(rustls::client::danger::HandshakeSignatureValid::assertion())
     }
 
+    #[allow(deprecated)] // ring provider kept until aws_lc_rs migration (see ensure_crypto_provider)
     fn supported_verify_schemes(&self) -> Vec<rustls::SignatureScheme> {
         rustls::crypto::ring::default_provider()
             .signature_verification_algorithms
